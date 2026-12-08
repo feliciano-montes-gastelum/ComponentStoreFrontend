@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { CatalogList } from '../catalog/catalog-list/catalog-list';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 /**
  * The landing page shows the full browsable/searchable catalog directly (via the same
@@ -10,7 +11,7 @@ import { CatalogList } from '../catalog/catalog-list/catalog-list';
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CatalogList],
+  imports: [CatalogList, TranslatePipe],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

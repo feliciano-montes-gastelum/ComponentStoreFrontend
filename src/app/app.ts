@@ -5,10 +5,11 @@ import { Header } from './shared/components/header/header';
 import { Footer } from './shared/components/footer/footer';
 import { DevRoleSwitcher } from './shared/components/dev-role-switcher/dev-role-switcher';
 import { environment } from '../environments/environment';
+import { TranslateHostDirective } from './shared/directives/translate-host.directive';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, DevRoleSwitcher],
+  imports: [RouterOutlet, Header, Footer, DevRoleSwitcher, TranslateHostDirective],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

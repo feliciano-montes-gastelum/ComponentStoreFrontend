@@ -1,8 +1,8 @@
-<app-header></app-header>
-<main id="app-main-content" tabindex="-1">
+<app-header appTranslateHost></app-header>
+<main id="app-main-content" tabindex="-1" appTranslateHost>
   <router-outlet />
 </main>
-<app-footer></app-footer>
+<app-footer appTranslateHost></app-footer>
 @defer (when showDevRoleSwitcher) {
   <app-dev-role-switcher></app-dev-role-switcher>
 }

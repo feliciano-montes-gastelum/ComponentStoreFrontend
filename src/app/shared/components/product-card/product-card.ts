@@ -12,11 +12,12 @@ import { PurchaseBagService } from '../../../core/services/purchase-bag.service'
 import { NotificationService } from '../../../core/error-handling/notification.service';
 import { ImageWithFallback } from '../image-with-fallback/image-with-fallback';
 import { StockBadge } from '../stock-badge/stock-badge';
+import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
   selector: 'app-product-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CurrencyPipe, RouterLink, MatCardModule, MatButtonModule, MatIconModule, ImageWithFallback, StockBadge],
+  imports: [CurrencyPipe, RouterLink, MatCardModule, MatButtonModule, MatIconModule, ImageWithFallback, StockBadge, TranslatePipe],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
 })

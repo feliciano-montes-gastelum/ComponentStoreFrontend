@@ -1,18 +1,18 @@
 <div class="app-page">
   <a routerLink="/" fragment="catalog" class="app-back-link">
     <mat-icon aria-hidden="true">arrow_back</mat-icon>
-    Back to catalog
+    {{ 'catalog.back' | translate }}
   </a>
 
   @if (loading()) {
-    <app-loading-spinner label="Loading component…"></app-loading-spinner>
+    <app-loading-spinner [label]="'catalog.loading' | translate"></app-loading-spinner>
   } @else if (notFound() || !component()) {
     <app-empty-state
       icon="search_off"
-      title="Component not found"
-      description="It may have been removed or deactivated."
+      [title]="'catalog.notFound' | translate"
+      [description]="'catalog.notFoundDescription' | translate"
     >
-      <a mat-flat-button routerLink="/" fragment="catalog">Back to catalog</a>
+      <a mat-flat-button routerLink="/" fragment="catalog">{{ 'catalog.back' | translate }}</a>
     </app-empty-state>
   } @else {
     <div class="app-detail">
@@ -21,7 +21,7 @@
           <app-image-with-fallback [src]="selectedImage()?.url" [alt]="selectedImage()?.alt"></app-image-with-fallback>
         </div>
         @if (galleryImages().length > 1) {
-          <div class="app-detail__thumbnails" role="tablist" aria-label="Component images">
+          <div class="app-detail__thumbnails" role="tablist" [attr.aria-label]="'catalog.images' | translate">
             @for (image of galleryImages(); track $index) {
               <button
                 type="button"
@@ -44,10 +44,10 @@
         @if (component()!.manufacturer || component()!.partNumber) {
           <p class="app-detail__meta">
             @if (component()!.manufacturer) {
-              <span>Manufacturer: {{ component()!.manufacturer }}</span>
+              <span>{{ 'catalog.manufacturer' | translate }}: {{ component()!.manufacturer }}</span>
             }
             @if (component()!.partNumber) {
-              <span>Part #: {{ component()!.partNumber }}</span>
+              <span>{{ 'catalog.partNumber' | translate }}: {{ component()!.partNumber }}</span>
             }
           </p>
         }
@@ -67,11 +67,11 @@
               [(ngModel)]="bagQuantity"
               [min]="1"
               [max]="99"
-              label="Quantity to add to bag"
+              [label]="'catalog.quantity' | translate"
             ></app-quantity-input>
             <button mat-flat-button type="button" [disabled]="addingToBag()" (click)="addToBag()">
               <mat-icon aria-hidden="true">add_shopping_cart</mat-icon>
-              {{ addingToBag() ? 'Adding…' : 'Add to bag' }}
+              {{ (addingToBag() ? 'catalog.adding' : 'catalog.add') | translate }}
             </button>
           </div>
         }
@@ -79,7 +79,7 @@
         <div class="app-detail__actions">
           <a mat-stroked-button [routerLink]="['/my-requests/new']" [queryParams]="{ componentName: component()!.name }">
             <mat-icon aria-hidden="true">add_circle_outline</mat-icon>
-            Don't see what you need? Request a new component
+            {{ 'catalog.request' | translate }}
           </a>
         </div>
       </div>
