@@ -8,7 +8,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
   imports: [RouterLink, TranslatePipe],
   template: `
     <footer class="app-footer">
-      <p>&copy; {{ year }} ComponentStore. {{ 'footer.disclaimer' | translate }}</p>
+      <p>&copy; {{ year }} Bufalito Electrónico. {{ 'footer.disclaimer' | translate }}</p>
       <nav [attr.aria-label]="'nav.footer' | translate">
         <a routerLink="/" fragment="catalog">{{ 'footer.catalog' | translate }}</a>
         <a routerLink="/login">{{ 'nav.signIn' | translate }}</a>
