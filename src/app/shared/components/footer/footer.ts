@@ -1,17 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink],
+  imports: [RouterLink, TranslatePipe],
   template: `
     <footer class="app-footer">
-      <p>&copy; {{ year }} ComponentStore. Prices and availability shown are for informational purposes only.</p>
-      <nav aria-label="Footer">
-        <a routerLink="/" fragment="catalog">Catalog</a>
-        <a routerLink="/login">Sign in</a>
-        <a routerLink="/register">Register</a>
+      <p>&copy; {{ year }} ComponentStore. {{ 'footer.disclaimer' | translate }}</p>
+      <nav [attr.aria-label]="'nav.footer' | translate">
+        <a routerLink="/" fragment="catalog">{{ 'footer.catalog' | translate }}</a>
+        <a routerLink="/login">{{ 'nav.signIn' | translate }}</a>
+        <a routerLink="/register">{{ 'nav.register' | translate }}</a>
       </nav>
     </footer>
   `,

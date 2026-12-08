@@ -3,7 +3,7 @@
     <div class="app-product-card__image">
       <app-image-with-fallback [src]="component().imageUrl" [alt]="component().name"></app-image-with-fallback>
       @if (!component().active) {
-        <span class="app-product-card__inactive-flag">Unavailable</span>
+        <span class="app-product-card__inactive-flag">{{ 'catalog.unavailable' | translate }}</span>
       }
     </div>
     <mat-card-content>
@@ -29,10 +29,10 @@
           class="app-product-card__add-to-bag"
           [disabled]="!canAddToBag || addingToBag()"
           (click)="addToBag($event)"
-          [attr.aria-label]="'Add ' + component().name + ' to bag'"
+          [attr.aria-label]="('catalog.addToBagFor' | translate) + ' ' + component().name + ' ' + ('catalog.toBag' | translate)"
         >
           <mat-icon aria-hidden="true">add_shopping_cart</mat-icon>
-          {{ addingToBag() ? 'Adding…' : 'Add to bag' }}
+          {{ (addingToBag() ? 'product.adding' : 'product.add') | translate }}
         </button>
       }
     </mat-card-content>

@@ -17,6 +17,7 @@ import { LoadingSpinner } from '../../../shared/components/loading-spinner/loadi
 import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { NotificationService } from '../../../core/error-handling/notification.service';
 import { QuantityInput } from '../../../shared/components/quantity-input/quantity-input';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-catalog-detail',
@@ -32,6 +33,7 @@ import { QuantityInput } from '../../../shared/components/quantity-input/quantit
     LoadingSpinner,
     EmptyState,
     QuantityInput,
+    TranslatePipe,
   ],
   templateUrl: './catalog-detail.html',
   styleUrl: './catalog-detail.css',

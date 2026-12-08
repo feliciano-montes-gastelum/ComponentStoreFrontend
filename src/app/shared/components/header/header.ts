@@ -6,6 +6,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatBadgeModule } from '@angular/material/badge';
+import { TranslatePipe } from '../../pipes/translate.pipe';
+import { LanguageService } from '../../../core/i18n/language.service';
 
 import { AuthService } from '../../../core/auth/auth.service';
 import { PurchaseBagService } from '../../../core/services/purchase-bag.service';
@@ -22,6 +24,7 @@ import { PurchaseBagService } from '../../../core/services/purchase-bag.service'
     MatMenuModule,
     MatDividerModule,
     MatBadgeModule,
+    TranslatePipe,
   ],
   templateUrl: './header.html',
   styleUrl: './header.css',
@@ -29,6 +32,7 @@ import { PurchaseBagService } from '../../../core/services/purchase-bag.service'
 export class Header {
   protected readonly auth = inject(AuthService);
   protected readonly bag = inject(PurchaseBagService);
+  protected readonly language = inject(LanguageService);
   private readonly router = inject(Router);
 
   constructor() {

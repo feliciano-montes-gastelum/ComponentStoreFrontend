@@ -17,6 +17,7 @@ import { ProductCard } from '../../../shared/components/product-card/product-car
 import { LoadingSpinner } from '../../../shared/components/loading-spinner/loading-spinner';
 import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { PageHeader } from '../../../shared/components/page-header/page-header';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 const PAGE_SIZE = 12;
 
@@ -35,6 +36,7 @@ const PAGE_SIZE = 12;
     LoadingSpinner,
     EmptyState,
     PageHeader,
+    TranslatePipe,
   ],
   templateUrl: './catalog-list.html',
   styleUrl: './catalog-list.css',
